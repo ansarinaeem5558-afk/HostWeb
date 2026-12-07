@@ -29,9 +29,9 @@ export default function Home() {
  const filtered=useMemo(()=>projects.filter(p=>(p.name+" "+p.owner+"/"+p.repository).toLowerCase().includes(query.toLowerCase())),[projects,query]);
  async function add(e:React.FormEvent){
    e.preventDefault();if(!repo.trim())return;setBusy(true);setError("");
-   try {const response=await fetch(API+"/api/projects",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repository_url:repo.trim()})});
+   try {setError("Checking public GitHub repository...");const check=await fetch(API+"/api/repositories/verify?repository_url="+encodeURIComponent(repo.trim()));const checked=await check.json();if(!check.ok)throw new Error(checked.detail||"Repository verification failed.");const response=await fetch(API+"/api/projects",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repository_url:repo.trim()})});
      const data=await response.json();if(!response.ok)throw new Error(data.detail||"Could not add repository.");
-     setRepo("");setModal(false);await loadProjects();notify("Repository successfully added to your workspace.");
+     setRepo("");setModal(false);await loadProjects();notify("Verified "+checked.full_name+" and added it to your workspace.");
    } catch(err){setError(err instanceof Error?err.message:"Something went wrong.");}
    finally{setBusy(false);}
  }

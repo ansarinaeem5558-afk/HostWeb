@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" fill="none">
+<defs>
+ <linearGradient id="bg" x1="90" y1="20" x2="1510" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#15132C"/><stop offset=".52" stop-color="#171B35"/><stop offset="1" stop-color="#0B2938"/></linearGradient>
+ <linearGradient id="glow" x1="330" y1="80" x2="1260" y2="490" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA"/><stop offset=".5" stop-color="#718BFF"/><stop offset="1" stop-color="#54D5DB"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B49BFF"/><stop offset=".52" stop-color="#718CFF"/><stop offset="1" stop-color="#4DD5D0"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#8B6BFF" stop-opacity=".36"/><stop offset="1" stop-color="#8B6BFF" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#C6C5FF" fill-opacity=".16"/></pattern>
+ <filter id="shadow" x="850" y="35" width="600" height="500" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="36"/></filter>
+</defs>
+<rect width="1600" height="560" rx="34" fill="url(#bg)"/><rect width="1600" height="560" rx="34" fill="url(#dots)"/>
+<ellipse cx="1170" cy="275" rx="300" ry="240" fill="url(#aura)" filter="url(#shadow)"/>
+<path d="M0 450C330 370 410 610 780 450S1280 340 1600 455" stroke="#8E8AFF" stroke-opacity=".12" stroke-width="2"/>
+<path d="M0 480C330 400 410 640 780 480S1280 370 1600 485" stroke="#55D8D8" stroke-opacity=".12" stroke-width="2"/>
+<g transform="translate(116 112)"><rect width="68" height="68" rx="20" fill="url(#tile)"/><path d="M21 24h26v7H28v7h15v7H28v7h19v7H21V24Z" fill="white"/><path d="m43 24 8 0v8h-8z" fill="#DDFBFF"/></g>
+<text x="205" y="151" fill="#F6F4FF" font-family="Arial,sans-serif" font-size="43" font-weight="700" letter-spacing="-1.8">HOSTWEB</text>
+<text x="118" y="270" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">From Git</text>
+<text x="118" y="355" fill="url(#glow)" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">to the world.</text>
+<text x="122" y="414" fill="#B9BED8" font-family="Arial,sans-serif" font-size="24">A clearer path from repository to deployment.</text>
+<g transform="translate(117 463)"><rect width="220" height="44" rx="12" fill="#9A80FF" fill-opacity=".18" stroke="#B29CFF" stroke-opacity=".55"/><circle cx="22" cy="22" r="5" fill="#64E0B3"/><text x="40" y="28" fill="#E9E4FF" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1">BUILD · SHIP · GROW</text></g>
+<g transform="translate(970 108)">
+ <ellipse cx="220" cy="190" rx="218" ry="92" transform="rotate(-25 220 190)" stroke="#B4A4FF" stroke-opacity=".45" stroke-width="2"/>
+ <ellipse cx="220" cy="190" rx="255" ry="112" transform="rotate(31 220 190)" stroke="#66D8E1" stroke-opacity=".34" stroke-width="2"/>
+ <ellipse cx="220" cy="190" rx="160" ry="160" stroke="#A48DFF" stroke-opacity=".2"/>
+ <rect x="147" y="117" width="146" height="146" rx="37" transform="rotate(-8 147 117)" fill="url(#tile)"/>
+ <path d="M192 162h55v14h-41v13h34v14h-34v13h41v14h-55v-68Z" fill="white" transform="rotate(-8 220 196)"/>
+ <rect x="24" y="39" width="132" height="43" rx="12" fill="#202642" stroke="#A99BFF" stroke-opacity=".5"/><circle cx="44" cy="60" r="5" fill="#64DFAF"/><text x="59" y="65" fill="#EDEAFF" font-family="Arial,sans-serif" font-size="15">Git connected</text>
+ <rect x="336" y="130" width="137" height="43" rx="12" fill="#202642" stroke="#68D9DE" stroke-opacity=".5"/><path d="m354 151 6 6 11-13" stroke="#6BE1B5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="157" fill="#EDEAFF" font-family="Arial,sans-serif" font-size="15">Build pipeline</text>
+ <rect x="65" y="335" width="133" height="43" rx="12" fill="#202642" stroke="#A99BFF" stroke-opacity=".5"/><circle cx="85" cy="356" r="6" stroke="#72D9E8" stroke-width="2"/><text x="101" y="361" fill="#EDEAFF" font-family="Arial,sans-serif" font-size="15">Cloud ready</text>
+</g>
+<text x="1450" y="520" text-anchor="end" fill="#9DA5C1" font-family="Arial,sans-serif" font-size="13">HOSTWEB · DEVELOPER CLOUD</text>
+</svg>

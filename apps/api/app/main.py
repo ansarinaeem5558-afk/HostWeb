@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from uuid import uuid4
 
+import httpx
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl, Field
@@ -138,8 +139,6 @@ def delete_project(project_id: str):
 def verify_repository(repository_url: HttpUrl):
     """Verify that a GitHub repository exists and is publicly readable."""
     owner, repository, canonical = parse_github_url(str(repository_url))
-    import httpx
-
     try:
         response = httpx.get(
             f"https://api.github.com/repos/{owner}/{repository}",

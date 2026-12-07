@@ -23,7 +23,7 @@ HostWeb aims to make deploying a project feel as simple as connecting a Git repo
 ## 🖥️ Product experience
 
 - **Workspace dashboard** — a focused home for projects and platform activity.
-- **Repository registry** — add public GitHub repositories with URL validation and duplicate protection.
+- **Repository registry** — add public GitHub repositories with URL validation, live GitHub API existence/visibility checks, and duplicate protection.
 - **Persistent project data** — SQLite-backed API storage for the starter MVP.
 - **Responsive interface** — designed for desktop, tablet, and mobile.
 - **Clear status language** — connected projects are not mislabeled as live deployments.
@@ -99,7 +99,8 @@ Then open http://localhost:3000. The API is at http://localhost:8000 and SQLite 
 |---|---|---|
 | GET | `/health` | API health check |
 | GET | `/api/projects` | List registered projects |
-| POST | `/api/projects` | Register a GitHub repository URL (syntax validation; OAuth/visibility checks are not wired yet) |
+| GET | `/api/repositories/verify?repository_url=...` | Verify a public GitHub repository and read its default branch/description |
+| POST | `/api/projects` | Register a GitHub repository URL (the dashboard verifies public visibility first; API registration itself validates URL syntax) |
 | DELETE | `/api/projects/{id}` | Remove a registered project |
 
 Example request:

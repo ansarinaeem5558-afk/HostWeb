@@ -13,9 +13,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r apps/api/requirements.txt
-      - name: Import API and initialize database
+      - name: Run API tests
         working-directory: apps/api
-        run: python -c "from app.main import app; print(app.title)"
+        run: pytest -q
   web:
     runs-on: ubuntu-latest
     steps:

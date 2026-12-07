@@ -89,7 +89,7 @@ Open http://localhost:3000.
 |---|---|---|
 | GET | `/health` | API health check |
 | GET | `/api/projects` | List registered projects |
-| POST | `/api/projects` | Register a public GitHub repository |
+| POST | `/api/projects` | Register a GitHub repository URL (syntax validation; OAuth/visibility checks are not wired yet) |
 | DELETE | `/api/projects/{id}` | Remove a registered project |
 
 Example request:
@@ -104,7 +104,7 @@ curl -X POST http://localhost:8000/api/projects \
 
 - [x] Premium responsive dashboard foundation
 - [x] FastAPI service and health endpoint
-- [ ] Persistent GitHub repository registry connected to dashboard
+- [x] SQLite-backed repository registry connected to dashboard
 - [ ] GitHub OAuth with least-privilege permissions
 - [ ] Webhook signature verification
 - [ ] Deployment records, build queue, and streaming logs

@@ -58,3 +58,44 @@ def test_delete_project(client):
     assert deleted.status_code == 200
     assert deleted.json()["deleted"] is True
     assert client.get("/api/projects").json()["total"] == 0
+
+
+
+def test_verify_public_repository(client, monkeypatch):
+    class FakeResponse:
+        status_code = 200
+
+        @staticmethod
+        def json():
+            return {
+                "private": False,
+                "full_name": "example/demo",
+                "default_branch": "main",
+                "description": "Demo repository",
+                "visibility": "public",
+            }
+
+    monkeypatch.setattr(main.httpx, "get", lambda *args, **kwargs: FakeResponse())
+    response = client.get(
+        "/api/repositories/verify",
+        params={"repository_url": "https://github.com/example/demo"},
+    )
+    assert response.status_code == 200
+    assert response.json()["valid"] is True
+    assert response.json()["default_branch"] == "main"
+
+
+def test_verify_missing_repository(client, monkeypatch):
+    class FakeResponse:
+        status_code = 404
+
+        @staticmethod
+        def json():
+            return {}
+
+    monkeypatch.setattr(main.httpx, "get", lambda *args, **kwargs: FakeResponse())
+    response = client.get(
+        "/api/repositories/verify",
+        params={"repository_url": "https://github.com/example/missing"},
+    )
+    assert response.status_code == 404

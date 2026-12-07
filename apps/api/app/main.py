@@ -132,3 +132,43 @@ def delete_project(project_id: str):
     if cursor.rowcount == 0:
         raise HTTPException(status_code=404, detail="Project not found.")
     return {"deleted": True, "id": project_id}
+
+
+@app.get("/api/repositories/verify")
+def verify_repository(repository_url: HttpUrl):
+    """Verify that a GitHub repository exists and is publicly readable."""
+    owner, repository, canonical = parse_github_url(str(repository_url))
+    import httpx
+
+    try:
+        response = httpx.get(
+            f"https://api.github.com/repos/{owner}/{repository}",
+            headers={
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "HostWeb-Repository-Checker",
+            },
+            timeout=8.0,
+            follow_redirects=False,
+        )
+    except httpx.RequestError:
+        raise HTTPException(status_code=503, detail="GitHub could not be reached. Please try again.")
+
+    if response.status_code == 404:
+        raise HTTPException(status_code=404, detail="Repository not found or not publicly accessible.")
+    if response.status_code in {403, 429}:
+        raise HTTPException(status_code=503, detail="GitHub API rate limit reached. Please retry shortly.")
+    if response.status_code != 200:
+        raise HTTPException(status_code=502, detail="GitHub returned an unexpected response.")
+
+    data = response.json()
+    if data.get("private"):
+        raise HTTPException(status_code=403, detail="Private repositories require GitHub sign-in, which is not enabled yet.")
+    return {
+        "valid": True,
+        "repository_url": canonical,
+        "full_name": data.get("full_name", f"{owner}/{repository}"),
+        "default_branch": data.get("default_branch"),
+        "description": data.get("description"),
+        "visibility": data.get("visibility", "public"),
+    }

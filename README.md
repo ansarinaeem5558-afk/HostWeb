@@ -83,6 +83,16 @@ npm run dev
 
 Open http://localhost:3000.
 
+### Option: Docker Compose
+
+From the repository root:
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:3000. The API is at http://localhost:8000 and SQLite data is stored in a named Docker volume.
+
 ## 🔌 API
 
 | Method | Endpoint | Purpose |
